@@ -2,27 +2,39 @@
 
 A Python terminal app for chatting directly between two devices on the same local network. One device listens for a TCP connection and the other connects to it. No central server is needed.
 
-## Try it on one computer
+## Set up both devices
 
-From the project folder, install the dependency with Python 3:
+Connect both devices to the same local network. On each device, open a terminal in the project folder and install the dependency with Python 3:
 
 ```bash
 python3 -m pip install "cryptography>=40"
 ```
 
-Open two terminals in the project folder and run this command in each:
+## Chat between two devices
 
-```bash
-python3 chat.py
+**Device 1 — Listen**
+
+1. Run `python3 chat.py` and enter `1`.
+2. Wait for `Listening on port 5003`.
+3. Find this device’s local IPv4 address in its network settings. On Linux, you can also run `hostname -I` in another terminal.
+
+**Device 2 — Connect**
+
+1. Run `python3 chat.py` and enter `2`.
+2. Enter Device 1’s local IP address and port `5003`. Replace the example IP below with the address you found.
+
+```text
+Enter ip: 192.168.1.105
+Enter port: 5003
 ```
 
-1. In the first terminal, enter `1` to listen on port `5003`.
-2. In the second terminal, enter `2` to connect. Enter `127.0.0.1` for the IP address and `5003` for the port.
-3. Type a message in either terminal and press Enter. It appears in the other terminal with the prefix `Peer:`.
+Once connected, type a message on either device and press Enter. The other device displays it with the prefix `Peer:`. Press **Ctrl+C** on each device to quit.
 
-Press **Ctrl+C** in each terminal to quit.
+If the connection fails, check that the network allows devices to communicate and that Device 1’s firewall allows incoming TCP connections on port `5003` from your local network.
 
-To chat across two devices, install the dependency and run the app on both. Use the listening device’s local IP address instead of `127.0.0.1`.
+## Optional test on one computer
+
+Open two terminals in the project folder and follow the same steps. Use the first terminal as Device 1 and the second as Device 2. Connect to `127.0.0.1` on port `5003`.
 
 ## How it works
 
